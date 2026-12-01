@@ -479,6 +479,23 @@ mod tests {
     }
 
     #[test]
+    fn sugo_is_recognised_from_an_independent_gt7_lap() {
+        // Survey used by the catalog and actual lap used here come from separate
+        // sources. See data/README.md for their pinned provenance.
+        let mut line: Vec<[f32; 2]> =
+            serde_json::from_str(include_str!("testdata/sugo_zetetos_lap.json")).unwrap();
+        let c = catalog();
+        let layout = c.identify(&line, 0.0).expect("SUGO identified from the lap");
+        assert_eq!(layout.id, "sugo");
+        assert_eq!(layout.name, "SUGO International Racing Course");
+        assert_eq!(layout.venue, "SUGO International Racing Course");
+        assert_eq!(layout.country, "Japan");
+        assert_eq!(layout.length_m, 3586.0);
+        line.reverse();
+        assert_ne!(c.identify(&line, 0.0).map(|layout| layout.id.as_str()), Some("sugo"));
+    }
+
+    #[test]
     fn real_captured_laps_are_recognised() {
         // Single laps cut from independent PS5 captures (vthinsel/GT7Tracks, MIT),
         // not from the data the catalog was built from.
