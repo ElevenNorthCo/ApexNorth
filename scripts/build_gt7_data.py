@@ -25,8 +25,8 @@ OUT = ROOT / "src-tauri" / "data"
 
 # Layouts in the game that the track source doesn't list yet (no racing line, so
 # they're named by rename, not recognised). Once the source adds one by the same
-# name, its geometry is used but our id stays, so tracks already linked to it
-# keep their layout.
+# name, use its geometry but keep our id and venue: saved sessions use the id
+# and the existing track artwork is keyed by venue.
 EXTRA_LAYOUTS = [
     # GT7 1.72 (Spec IV Part 1, 2026-10-15)
     {"id": "sugo", "name": "SUGO International Racing Course", "venue": "SUGO International Racing Course",
@@ -85,12 +85,18 @@ def tracks(src: Path) -> tuple[int, int]:
             with_geometry += 1
         layouts.append(entry)
     by_name = {l["name"].casefold(): l for l in layouts}
+    stable_ids = {}
     for extra in EXTRA_LAYOUTS:
         known = by_name.get(extra["name"].casefold())
         if known:
+            stable_ids[known["id"]] = extra["id"]
             known["id"] = extra["id"]
+            known["venue"] = extra["venue"]
         else:
             layouts.append(dict(extra))
+    for layout in layouts:
+        if layout.get("reverseOf") in stable_ids:
+            layout["reverseOf"] = stable_ids[layout["reverseOf"]]
     layouts.sort(key=lambda l: l["name"].casefold())
     doc = {
         "source": "jbhoorasingh/gt7-datalogger-track-data (CC0) incl. zetetos/gt-telemetry (MIT)",

@@ -46,3 +46,8 @@ One image per venue (not per layout), named exactly as below. Wide landscape sho
 | United States | Watkins Glen International | `watkins-glen-international.jpg` |
 | United States | WeatherTech Raceway Laguna Seca | `weathertech-raceway-laguna-seca.jpg` |
 | United States | Willow Springs International Raceway | `willow-springs-international-raceway.jpg` |
+
+## Original illustrative work
+
+- `autumn-ring.jpg`: independently drawn venue illustration; its decorative
+  road is not a screenshot or GT7 world-coordinate track geometry.

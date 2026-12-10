@@ -1,3 +1,9 @@
+## What’s new in v0.5.2
+
+- Apex North now recognizes complete laps at SUGO International Racing Course and shows the track outline in Activity.
+- Restored desktop build and packaging for the bundled Kokoro race engineer. The voice model and voice choices are unchanged.
+- Updated the Mac desktop build hosts while keeping support for both Intel and Apple Silicon.
+
 ## Install
 
 Website: **[apexnorth.app](https://apexnorth.app)**
@@ -8,6 +14,7 @@ Website: **[apexnorth.app](https://apexnorth.app)**
 | Mac with an Intel chip | **ApexNorth-macOS-Intel.dmg** |
 | Windows 10 / 11 | **ApexNorth-Windows-Setup.exe** |
 | Linux | **ApexNorth-Linux.AppImage** or **.deb** |
+| Android (ARM64) | **ApexNorth-Android.apk** |
 
 Or install from the terminal (see the README's *Install* section):
 

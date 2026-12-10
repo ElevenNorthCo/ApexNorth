@@ -65,6 +65,7 @@ id,name
 836,Nissan Skyline 2000GT-R (KPGC110) '73
 837,Nissan Skyline Hard Top 2000GT-R (KPGC10) '70
 843,Toyota Supra 3.0GT Turbo A '88
+865,BMW M5 '05
 919,Nissan Silvia Q's (S13) '88
 931,Mitsubishi Lancer Evolution III GSR '95
 942,Chevrolet Corvette ZR-1 (C4) '89
@@ -437,6 +438,7 @@ id,name
 3445,Aston Martin DB5 '64
 3446,Porsche Spyder type 550/1500RS '55
 3447,Aston Martin Vantage '18
+3448,BMW 2002 Turbo '74
 3449,Chevrolet Corvette C7 ZR1 '19
 3450,Nissan GT-R NISMO GT3 '18
 3451,Toyota GR Yaris RZ 'High performance' '20
@@ -589,3 +591,8 @@ id,name
 3654,Ferrari F355 Berlinetta '94
 3655,Honda Step WGN Spada Premium Line '23
 3656,Xiaomi VGT
+3657,HRC Prelude Gr.3
+3658,Toyota GR86 Drift Car '24
+3659,Toyota Prius Z Plug-in Hybrid '23
+3660,YANGWANG U9 Xtreme '26
+3661,HRC NSX Gr.4

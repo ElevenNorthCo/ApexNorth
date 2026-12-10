@@ -1,6 +1,7 @@
 //! Car code → display name ("Porsche 911 GT3 RS (992) '22").
 //!
 //! Source: ddm999/gt7info (MIT-0), the community database of GT7 car IDs.
+//! GT7 1.73 additions use the official catalogue keys; see docs/gt7-1.73.md.
 
 use std::collections::HashMap;
 use std::sync::OnceLock;
@@ -30,6 +31,18 @@ pub fn car_name(code: i32) -> Option<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn spec_iv_part_two_exact_variants() {
+        assert_eq!(car_name(3448), Some("BMW 2002 Turbo '74"));
+        assert_eq!(car_name(865), Some("BMW M5 '05"));
+        assert_eq!(car_name(3661), Some("HRC NSX Gr.4"));
+        assert_eq!(car_name(3657), Some("HRC Prelude Gr.3"));
+        assert_eq!(car_name(3658), Some("Toyota GR86 Drift Car '24"));
+        assert_eq!(car_name(3659), Some("Toyota Prius Z Plug-in Hybrid '23"));
+        assert_eq!(car_name(3660), Some("YANGWANG U9 Xtreme '26"));
+        assert_ne!(car_name(3251), car_name(3661));
+    }
 
     #[test]
     fn known_cars_have_names() {
